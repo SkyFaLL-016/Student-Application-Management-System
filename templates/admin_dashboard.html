@@ -1,0 +1,239 @@
+
+{% extends "layout.html" %}
+
+{% block title %}Admin Dashboard | SAMS{% endblock %}
+
+{% block main %}
+
+<div class="page-heading">
+
+    <div>
+        <p class="eyebrow">ADMIN WORKSPACE</p>
+        <h1>Application overview</h1>
+        <p>Review and manage student applications.</p>
+    </div>
+
+    <span class="role-tag">Administrator</span>
+
+</div>
+
+<!-- Statistics -->
+
+<section class="stats-grid">
+
+    <article class="stat-card">
+        <p>Total applications</p>
+        <h2>{{ stats["total"] }}</h2>
+        <span>All submissions</span>
+    </article>
+
+    <article class="stat-card">
+        <p>Pending review</p>
+        <h2 class="stat-pending">
+            {{ stats["pending"] }}
+        </h2>
+        <span>Awaiting a decision</span>
+    </article>
+
+    <article class="stat-card">
+        <p>Approved</p>
+        <h2 class="stat-approved">
+            {{ stats["approved"] }}
+        </h2>
+        <span>Successful applications</span>
+    </article>
+
+    <article class="stat-card">
+        <p>Rejected</p>
+        <h2 class="stat-rejected">
+            {{ stats["rejected"] }}
+        </h2>
+        <span>Unsuccessful applications</span>
+    </article>
+
+    <article class="stat-card">
+        <p>Withdrawn</p>
+        <h2>{{ stats["withdrawn"] }}</h2>
+        <span>Withdrawn by students</span>
+    </article>
+
+</section>
+
+<!-- Application table -->
+
+<section class="dashboard-card">
+
+    <div class="card-heading">
+        <h2>All applications</h2>
+    </div>
+
+    <!-- Search and filters -->
+
+    <form method="get" class="filter-bar">
+
+        <div class="search-field">
+            <label for="search">Search</label>
+
+            <input type="search"
+                   id="search"
+                   name="search"
+                   value="{{ search }}"
+                   placeholder="Name, username or application ID">
+        </div>
+
+        <div>
+            <label for="status">Status</label>
+
+            <select id="status" name="status">
+
+                <option value="">All statuses</option>
+
+                {% for status in statuses %}
+
+                    <option value="{{ status }}"
+                        {% if selected_status == status %}
+                            selected
+                        {% endif %}>
+                        {{ status }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div>
+            <label for="programme">Programme</label>
+
+            <select id="programme" name="programme">
+
+                <option value="">All programmes</option>
+
+                {% for programme in programmes %}
+
+                    <option value="{{ programme }}"
+                        {% if selected_programme == programme %}
+                            selected
+                        {% endif %}>
+                        {{ programme }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="filter-actions">
+
+            <button type="submit">Apply filters</button>
+
+            <a class="button button-secondary"
+               href="{{ url_for('admin_dashboard') }}">
+                Reset
+            </a>
+
+        </div>
+
+    </form>
+
+    <div class="results-count">
+        Showing {{ applications | length }}
+        of {{ stats["total"] }} applications
+    </div>
+
+    {% if applications %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Application ID</th>
+                        <th>Applicant</th>
+                        <th>Programme</th>
+                        <th>Percentage</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for application in applications %}
+
+                        <tr>
+
+                            <td class="application-id">
+                                APP-{{ "%06d" | format(application["id"]) }}
+                            </td>
+
+                            <td>
+                                <div class="applicant-name">
+                                    {{ application["full_name"] }}
+                                </div>
+
+                                <div class="applicant-username">
+                                    @{{ application["username"] }}
+                                </div>
+                            </td>
+
+                            <td>{{ application["programme"] }}</td>
+
+                            <td>{{ application["percentage"] }}%</td>
+
+                            <td>
+                                <span class="status status-{{ application['status'] | lower | replace(' ', '-') }}">
+                                    {{ application["status"] }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <a class="button button-secondary button-small"
+                                   href="{{ url_for(
+                                       'review_application',
+                                       application_id=application['id']
+                                   ) }}">
+
+                                    {% if application["status"] in
+                                        ("Submitted", "Under review") %}
+                                        Review
+                                    {% else %}
+                                        View
+                                    {% endif %}
+
+                                </a>
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h2>No applications found</h2>
+
+            <p>
+                No applications match the selected filters.
+            </p>
+
+            <a class="button button-secondary"
+               href="{{ url_for('admin_dashboard') }}">
+                Clear filters
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

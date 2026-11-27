@@ -1,0 +1,155 @@
+
+{% extends "layout.html" %}
+
+{% block title %}About | SAMS{% endblock %}
+
+{% block main %}
+
+<section class="about-hero">
+
+    <p class="eyebrow">ABOUT THE PROJECT</p>
+
+    <h1>Simplifying the application journey.</h1>
+
+    <p class="about-intro">
+        Student Application Management System (SAMS)
+        is a centralized web platform designed to
+        simplify the application process for students
+        and administrators.
+    </p>
+
+</section>
+
+<section class="about-grid">
+
+    <article class="content-card about-card">
+
+        <span class="feature-number">01</span>
+
+        <h2>For students</h2>
+
+        <p>
+            A dedicated workspace to submit applications,
+            manage personal submissions and track
+            application decisions.
+        </p>
+
+        <ul class="feature-list">
+            <li>Personal student dashboard</li>
+            <li>Online application submission</li>
+            <li>Edit and withdraw submissions</li>
+            <li>Application status tracking</li>
+        </ul>
+
+    </article>
+
+    <article class="content-card about-card">
+
+        <span class="feature-number">02</span>
+
+        <h2>For administrators</h2>
+
+        <p>
+            A centralized administrative workspace
+            for reviewing and managing student
+            applications efficiently.
+        </p>
+
+        <ul class="feature-list">
+            <li>Application overview and statistics</li>
+            <li>Search and filtering</li>
+            <li>Dedicated application review pages</li>
+            <li>Approval and rejection workflow</li>
+        </ul>
+
+    </article>
+
+</section>
+
+<section class="about-section">
+
+    <p class="eyebrow">TECHNOLOGY</p>
+
+    <h2>Built with simplicity in mind.</h2>
+
+    <p>
+        SAMS uses a lightweight technology stack
+        with a focus on maintainability, usability
+        and responsive design.
+    </p>
+
+    <div class="tech-stack">
+
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Flask</span>
+        <span class="tech-tag">SQLite</span>
+        <span class="tech-tag">Jinja2</span>
+        <span class="tech-tag">HTML5</span>
+        <span class="tech-tag">CSS3</span>
+        <span class="tech-tag">JavaScript</span>
+        <span class="tech-tag">Flask-WTF</span>
+
+    </div>
+
+</section>
+
+<section class="about-section">
+
+    <p class="eyebrow">DESIGN &amp; SECURITY</p>
+
+    <h2>Designed for a better experience.</h2>
+
+    <div class="about-grid">
+
+        <article class="content-card about-card">
+
+            <h3>Modern interface</h3>
+
+            <p>
+                Responsive layouts, consistent components
+                and persistent light and Graphite dark modes.
+            </p>
+
+        </article>
+
+        <article class="content-card about-card">
+
+            <h3>Security-conscious architecture</h3>
+
+            <p>
+                Password hashing, role-based access control,
+                CSRF protection, server-side validation
+                and parameterized database queries.
+            </p>
+
+        </article>
+
+    </div>
+
+</section>
+
+<section class="content-card project-origin">
+
+    <p class="eyebrow">PROJECT ORIGIN</p>
+
+    <h2>From curiosity to a complete web application.</h2>
+
+    <p>
+        SAMS began as an independent learning experiment inspired by
+CS50's Flask lecture. What started as an exploration of Flask
+and database-driven web development gradually evolved into
+a complete student application management system, featuring
+secure authentication, role-based access, application tracking,
+and cloud deployment.
+    </p>
+
+    <p>
+        The project demonstrates practical full-stack
+        web development through authentication,
+        relational databases, application workflows
+        and responsive interface design.
+    </p>
+
+</section>
+
+{% endblock %}

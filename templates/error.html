@@ -1,0 +1,42 @@
+
+{% extends "layout.html" %}
+
+{% block title %}{{ code }} | SAMS{% endblock %}
+
+{% block main %}
+
+<section class="error-page">
+
+    <p class="eyebrow">SAMS / SYSTEM MESSAGE</p>
+
+    <div class="error-code" aria-hidden="true">
+        {{ code }}
+    </div>
+
+    <h1>{{ heading }}</h1>
+
+    <p class="error-description">
+        {{ description }}
+    </p>
+
+    <div class="error-actions">
+
+        <a class="button"
+           href="{{ url_for('home') }}">
+            &larr; Return home
+        </a>
+
+        {% if g.user %}
+
+            <a class="button button-secondary"
+               href="{{ url_for('dashboard') }}">
+                Go to dashboard
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

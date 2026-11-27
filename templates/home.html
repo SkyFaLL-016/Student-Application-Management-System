@@ -1,0 +1,87 @@
+
+{% extends "layout.html" %}
+
+{% block title %}Home | SAMS{% endblock %}
+
+{% block main %}
+
+<section class="hero">
+
+    <p class="eyebrow">STUDENT APPLICATION MANAGEMENT SYSTEM</p>
+
+    <h1>
+        Your application.<br>
+        <span>Your next step.</span>
+    </h1>
+
+    <p class="hero-copy">
+        A simple, secure workspace to submit, manage
+        and track your academic applications.
+    </p>
+
+    <div class="hero-actions">
+
+        {% if g.user %}
+
+            <a class="button" href="{{ url_for('dashboard') }}">
+                Go to dashboard
+            </a>
+
+            {% if g.user["role"] == "student" %}
+
+                <a class="button button-secondary"
+                   href="{{ url_for('new_application') }}">
+                    New application
+                </a>
+
+            {% endif %}
+
+        {% else %}
+
+            <a class="button" href="{{ url_for('register') }}">
+                Get started
+            </a>
+
+            <a class="button button-secondary"
+               href="{{ url_for('login') }}">
+                Log in
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+<section class="feature-grid">
+
+    <article class="feature-card">
+        <div class="feature-number">01 / APPLY</div>
+        <h2>Simple applications</h2>
+        <p>
+            Submit your application in just a few steps,
+            without unnecessary paperwork.
+        </p>
+    </article>
+
+    <article class="feature-card">
+        <div class="feature-number">02 / TRACK</div>
+        <h2>Stay informed</h2>
+        <p>
+            Track your application status and manage
+            your submissions from one dashboard.
+        </p>
+    </article>
+
+    <article class="feature-card">
+        <div class="feature-number">03 / PRIVACY</div>
+        <h2>Private by design</h2>
+        <p>
+            Your applications are accessible only to you
+            and authorized administrators.
+        </p>
+    </article>
+
+</section>
+
+{% endblock %}

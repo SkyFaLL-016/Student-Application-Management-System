@@ -1,0 +1,182 @@
+
+{% extends "layout.html" %}
+
+{% block title %}Review Application | SAMS{% endblock %}
+
+{% block main %}
+
+<a class="back-link"
+   href="{{ url_for('admin_dashboard') }}">
+    &larr; Back to applications
+</a>
+
+<div class="page-heading">
+
+    <div>
+
+        <p class="eyebrow">APPLICATION REVIEW</p>
+
+        <h1>
+            APP-{{ "%06d" | format(application["id"]) }}
+        </h1>
+
+        <p>Review the applicant's submitted information.</p>
+
+    </div>
+
+    <span class="status status-{{ application['status'] | lower | replace(' ', '-') }}">
+        {{ application["status"] }}
+    </span>
+
+</div>
+
+{% if updated %}
+
+    <p class="message message-success" role="status">
+        Application status updated successfully.
+    </p>
+
+{% endif %}
+
+<div class="review-grid">
+
+    <!-- Applicant details -->
+
+    <section class="content-card">
+
+        <p class="eyebrow">01 / APPLICANT</p>
+
+        <h2>Application details</h2>
+
+        <dl class="details-list">
+
+            <div class="detail-row">
+                <dt>Full name</dt>
+                <dd>{{ application["full_name"] }}</dd>
+            </div>
+
+            <div class="detail-row">
+                <dt>Username</dt>
+                <dd>@{{ application["username"] }}</dd>
+            </div>
+
+            <div class="detail-row">
+                <dt>Programme</dt>
+                <dd>{{ application["programme"] }}</dd>
+            </div>
+
+            <div class="detail-row">
+                <dt>Academic percentage</dt>
+                <dd>{{ application["percentage"] }}%</dd>
+            </div>
+
+            <div class="detail-row">
+                <dt>Submitted on (UTC)</dt>
+                <dd>{{ application["created_at"] }}</dd>
+            </div>
+
+            <div class="detail-row">
+                <dt>Last updated (UTC)</dt>
+                <dd>{{ application["updated_at"] }}</dd>
+            </div>
+
+        </dl>
+
+    </section>
+
+    <!-- Administrative decision -->
+
+    <section class="content-card decision-card">
+
+        <p class="eyebrow">02 / DECISION</p>
+
+        <h2>Review decision</h2>
+
+        {% if application["status"] == "Submitted" %}
+
+            <p>
+                Start reviewing this application.
+                The student will no longer be able to
+                edit or withdraw it.
+            </p>
+
+            <form method="post">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button class="button-full"
+                        type="submit"
+                        name="status"
+                        value="Under review">
+                    Start review
+                </button>
+
+            </form>
+
+        {% elif application["status"] == "Under review" %}
+
+            <p>
+                Review the applicant's details carefully
+                before making a final decision.
+            </p>
+
+            <form method="post"
+                  onsubmit="return confirm('Approve this application? This decision is final.')">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button class="button-full button-approve"
+                        type="submit"
+                        name="status"
+                        value="Approved">
+                    Approve application
+                </button>
+
+            </form>
+
+            <form method="post"
+                  onsubmit="return confirm('Reject this application? This decision is final.')">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button class="button-full button-danger"
+                        type="submit"
+                        name="status"
+                        value="Rejected">
+                    Reject application
+                </button>
+
+            </form>
+
+            <p class="decision-note">
+                Final decisions cannot be reversed.
+            </p>
+
+        {% else %}
+
+            <div class="decision-complete">
+
+                <span class="status status-{{ application['status'] | lower | replace(' ', '-') }}">
+                    {{ application["status"] }}
+                </span>
+
+                <p>
+                    This application is closed.
+                    No further actions are available.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

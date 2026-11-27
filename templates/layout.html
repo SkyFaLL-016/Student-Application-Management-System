@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}SAMS{% endblock %}
+    </title>
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='styles.css') }}">
+
+    <script>
+    try {
+        const savedTheme = localStorage.getItem("sams-theme");
+
+        document.documentElement.dataset.theme =
+            savedTheme === "dark" ? "dark" : "light";
+    } catch (error) {
+        document.documentElement.dataset.theme = "light";
+    }
+</script>
+</head>
+
+<body>
+
+    <header class="site-header">
+
+        <a class="brand" href="{{ url_for('home') }}">
+            sams<span>.</span>
+        </a>
+
+        <button type="button"
+        class="menu-toggle"
+        id="menu-toggle"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="site-navigation">
+
+    <svg width="22" height="22"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.7"
+         stroke-linecap="round"
+         aria-hidden="true">
+
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+
+    </svg>
+
+</button>
+
+        <nav class="nav-links" id="site-navigation">
+
+          <a href="{{ url_for('home') }}"
+   class="{{ 'active' if request.endpoint == 'home' else '' }}">
+    Home
+</a>
+
+<a href="{{ url_for('about') }}"
+   class="{{ 'active' if request.endpoint == 'about' else '' }}">
+    About
+</a>
+
+            {% if g.user %}
+
+                <a href="{{ url_for('dashboard') }}"
+   class="{{ 'active' if request.endpoint in (
+       'dashboard',
+       'student_dashboard',
+       'admin_dashboard',
+       'review_application'
+   ) else '' }}">
+    Dashboard
+</a>
+
+                {% if g.user["role"] == "student" %}
+                   <a href="{{ url_for('new_application') }}"
+   class="{{ 'active' if request.endpoint in (
+       'new_application',
+       'edit_application'
+   ) else '' }}">
+    New application
+</a>
+                {% endif %}
+
+                <form action="{{ url_for('logout') }}"
+                      method="post"
+                      class="nav-form">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button class="nav-button" type="submit">
+                        Log out
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <a href="{{ url_for('login') }}">Log in</a>
+
+                <a class="nav-register"
+                   href="{{ url_for('register') }}">
+                    Create account
+                </a>
+
+            {% endif %}
+        
+
+<button type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Switch to dark mode"
+        title="Switch to dark mode">
+
+    <!-- Moon icon -->
+    <svg class="moon-icon"
+         xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.7"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         aria-hidden="true">
+
+        <path d="M20.9 13.35A9 9 0 0 1
+                 10.65 3.1 9 9 0 1 0
+                 20.9 13.35Z"/>
+
+    </svg>
+
+    <!-- Sun icon -->
+    <svg class="sun-icon"
+         xmlns="http://www.w3.org/2000/svg"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="1.7"
+         stroke-linecap="round"
+         aria-hidden="true">
+
+        <circle cx="12" cy="12" r="4"/>
+
+        <path d="M12 2v2
+                 M12 20v2
+                 M2 12h2
+                 M20 12h2
+                 M4.93 4.93l1.42 1.42
+                 M17.65 17.65l1.42 1.42
+                 M4.93 19.07l1.42-1.42
+                 M17.65 6.35l1.42-1.42"/>
+
+    </svg>
+
+</button>
+
+        </nav>
+
+    </header>
+
+    <main class="container">
+        {% block main %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        SAMS &middot; Student Application Management System
+    </footer>
+<script src="{{ url_for('static', filename='theme.js') }}"></script>
+<script src="{{ url_for('static', filename='auth.js') }}"></script>
+<script src="{{ url_for('static', filename='navigation.js') }}"></script>
+</body>
+</html>
