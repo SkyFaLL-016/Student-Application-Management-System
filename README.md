@@ -2,7 +2,7 @@
 
 A modern, secure, and responsive web application that simplifies student applications and administrative review through a centralized platform.
 
-SAMS began as an independent, self-initiated learning project inspired by CS50's Flask lecture. What started as a hands-on experiment to explore Flask, SQLite, and web development gradually evolved into a comprehensive, publicly deployed full-stack web application.
+SAMS is an independently developed full-stack web application designed to streamline student application management and administrative decision-making.
 ## Live Demo
 
 **[Launch SAMS](https://skyfall016.pythonanywhere.com)**
@@ -321,9 +321,7 @@ Before public deployment:
 
 ## Project Background
 
-## Project Background
-
-SAMS is an independent, self-initiated software development project inspired by CS50's Week 9 lecture on Flask.
+SAMS is an independent software development project focused on the practical application of web technologies, database management, and secure application architecture.
 
 Initially developed as a hands-on experiment to explore Flask, SQLite, and server-side web development, SAMS gradually evolved into a fully functional, secure, and publicly deployed web application.
 
@@ -333,4 +331,4 @@ The project reflects independent learning, practical experimentation, iterative 
 
 Core functionality, interface development, security improvements and automated testing are complete.
 
-Production deployment is in preparation.
+Version 1.0.0 is publicly deployed on PythonAnywhere.
